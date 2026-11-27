@@ -1,0 +1,13 @@
+flowchart LR
+  E1["event N-1: hash H1"]
+  SEAL["seal event N"]
+  E2["event N: hash H2"]
+  E3["event N+1"]
+  RULE["sha256(prevHash + newline + JSON)"]
+  DB["SQLite events + journal verify"]
+
+  E1 -->|"prevHash = H1"| SEAL
+  SEAL -->|"hash = H2"| E2
+  E2 -->|"prevHash = H2"| E3
+  SEAL -.->|"hash rule"| RULE
+  E2 -->|"append"| DB

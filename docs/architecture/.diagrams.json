@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "diagrams": {
+    "gate-flow": {
+      "index": "01",
+      "title": "Gate flow",
+      "slug": "gate-flow",
+      "hash": "4a1fb376bc8f85a2",
+      "updatedAt": "2026-11-27",
+      "png": true,
+      "svg": true
+    },
+    "ports-and-adapters": {
+      "index": "02",
+      "title": "Ports and adapters",
+      "slug": "ports-and-adapters",
+      "hash": "ac1f57411bcc7240",
+      "updatedAt": "2026-11-27",
+      "png": true,
+      "svg": true
+    },
+    "journal-hash-chain": {
+      "index": "03",
+      "title": "Journal hash chain",
+      "slug": "journal-hash-chain",
+      "hash": "26b9712ab12f5ed5",
+      "updatedAt": "2026-11-27",
+      "png": true,
+      "svg": true
+    }
+  }
+}

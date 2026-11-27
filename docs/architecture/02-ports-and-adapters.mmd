@@ -1,0 +1,20 @@
+flowchart LR
+  CMD["cmd/vend: composition root"]
+  API["internal/api: loopback HTTP"]
+  APP["internal/app: gateflow, shadow, report"]
+  DOM["core/domain: Decimal, gate, events"]
+  PORTS["core/ports: Decision, Candle, Journal"]
+  PROV["providers/*: drex, binance, telegram"]
+  STORE["internal/store/sqlite: journal"]
+
+  CMD -->|"wires"| API
+  CMD -->|"wires"| APP
+  CMD -->|"wires"| PROV
+  CMD -->|"wires"| STORE
+  API -->|"use-cases"| APP
+  APP -->|"models"| DOM
+  APP -->|"interfaces"| PORTS
+  PROV -->|"implements"| PORTS
+  PROV -->|"models"| DOM
+  STORE -->|"journal port"| PORTS
+  STORE -->|"events"| DOM

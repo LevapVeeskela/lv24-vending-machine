@@ -2,6 +2,44 @@
 
 Нормативно для людей и ИИ-агентов. Спека: `docs/spec/`. Решения: `docs/adr/`.
 
+## Start here
+
+1. `README.md` — продукт, статус, быстрый старт.
+2. `docs/ARCHITECTURE.md` — что реально реализовано в M1: gate flow, порты,
+   журнал, G1, инварианты.
+3. `docs/README.md` — карта документации.
+4. Код: `core/cmd/vend/main.go` (composition root) →
+   `core/internal/app/gateflow/flow.go` → `core/ports/ports.go` →
+   `core/internal/store/sqlite/`.
+
+Проверенные команды (из корня репозитория):
+
+```bash
+go build -o vend ./core/cmd/vend
+./vend demo                 # синтетика, не доказательство G1
+./vend init --quick
+./vend doctor --strict
+./vend serve                # 127.0.0.1:8420
+./vend gate report
+task test                   # модули; task check — быстрый полный гейт
+task check
+task test:7d                # 7-дневный shadow-прогон (минуты)
+```
+
+Инварианты (полные — §2 ниже):
+
+- Деньги только `Decimal`, никогда `float64`.
+- Никаких `if provider == "..."` в ядре — только capability-модель.
+- `*.gen.go`, `schema.d.ts` и Dart generated не править руками; источник —
+  `contracts/`, затем `task gen`.
+- Live-исполнения нет: `live` отклоняется валидацией конфига, ордеров и OMS в
+  M1 нет. Тесты и CI — только mock/sandbox/paper.
+- Секреты только через `VENDING_SECRET_*` и `secretRef`; в конфиг, БД, логи и
+  коммиты они не попадают.
+
+Company Brain: проект `lv24-vending-machine`; решения и неудачные подходы
+записывать туда, без секретов.
+
 ## 1. Что строим
 
 Платформа автоторговли: детерминированное Go-ядро (`core/`), CLI `vend`, демон

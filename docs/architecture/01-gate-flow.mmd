@@ -1,0 +1,11 @@
+flowchart LR
+  BOT["Bot signal or trend scan"]
+  GATE["vend gate: validate, idempotent, policy"]
+  DEC["decision-drex (BYOK, entry only)"]
+  J["SQLite journal: hash-chained events"]
+  LBL["Labeler + report: G1 counters"]
+
+  BOT -->|"POST /v1/gate"| GATE
+  DEC -->|"probabilities"| GATE
+  GATE -->|"verdict and reasons"| J
+  J -->|"unlabeled entries"| LBL

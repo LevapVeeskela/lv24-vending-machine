@@ -8,6 +8,21 @@ opinion, and the verdict is written to a hash-chained journal. Later the gate
 labels the entry from closed candles and reports whether filtering the signal
 would have helped or hurt. It never places an order.
 
+**Docs:** [Architecture](docs/ARCHITECTURE.md) · [Agent entry](AGENTS.md) · [Documentation index](docs/README.md)
+
+## At a glance
+
+| Item | Value |
+|---|---|
+| What | Local shadow gate: advisory decision model, hash-chained journal, outcome labeler, G1 report |
+| Status | `0.1.0-m1` release candidate, not published; details in [Status and limitations](#status-and-limitations) |
+| Mode | Shadow only: no orders, no OMS, no live execution; `live` is rejected by config validation |
+| Stack | Go 1.27 workspace, `vend` CLI, SQLite journal |
+| Transport | HTTP on `127.0.0.1:8420`, bearer token; `POST /v1/gate` |
+| Data | Local data directory: append-only SQLite journal with a SHA-256 hash chain |
+| G1 | ≥100 labeled decisions on ≥7 UTC days, maximum gap ≤36 h; `runId=demo` never counts |
+| Licence | Apache-2.0 for code and providers, CC-BY-4.0 for docs |
+
 ## Who it is for
 
 - You already run a bot such as [Freqtrade](docs/recipes/freqtrade.md) and want
